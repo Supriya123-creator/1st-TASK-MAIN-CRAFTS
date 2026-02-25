@@ -1,0 +1,239 @@
+:root {
+    --lavender: #f6d5f7;
+    --lavender-dark: #d43ad9;
+    --antique: #fbe9d7;
+    --antique-dark: #ea8b2c;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: url("Learning.jpg") no-repeat center center/cover;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Gradient Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(246,213,247,0.7),
+        rgba(251,233,215,0.6)
+    );
+    z-index: -1;
+}
+
+/* GLASS EFFECT */
+.glass {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: #000;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--lavender-dark);
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: var(--antique);
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 180px;
+}
+
+.dropdown-menu li {
+    padding: 10px 15px;
+}
+
+.dropdown-menu li a {
+    color: #000;
+}
+
+.dropdown-menu li:hover {
+    background: var(--lavender);
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.hero-content {
+    padding: 40px;
+    border-radius: 20px;
+}
+
+/* BLACK HEADING */
+.main-heading {
+    font-size: 4rem;
+    font-weight: 900;
+    color: black;
+    margin-bottom: 20px;
+    transition: 0.4s;
+}
+
+.main-heading:hover {
+    transform: scale(1.05);
+    color: var(--lavender-dark);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+.btn {
+    padding: 14px 35px;
+    background: linear-gradient(to right, var(--lavender-dark), var(--antique-dark));
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    transition: 0.4s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px var(--lavender-dark);
+}
+
+/* FEATURES */
+.features {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    padding: 30px;
+    width: 280px;
+    border-radius: 20px;
+    transition: 0.4s;
+    animation: float 4s ease-in-out infinite;
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.card i {
+    font-size: 45px;
+    margin-bottom: 20px;
+    color: var(--lavender-dark);
+    animation: bounce 2s infinite;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: black;
+    color: white;
+    transition: 0.4s;
+}
+
+footer:hover {
+    background: var(--lavender-dark);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-heading {
+        font-size: 2.5rem;
+    }
+}
